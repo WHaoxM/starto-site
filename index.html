@@ -327,6 +327,15 @@ button:active,.nav-cta:active,.hero-demo-btn:active,.plat-tabs button:active,.pl
 .plat-tabs::-webkit-scrollbar{display:none}
 .plat-tabs button{white-space:nowrap!important;flex:none!important}
 .nav-wrap::before{height:120px!important;background:linear-gradient(180deg,rgba(246,242,234,.94) 0%,rgba(246,242,234,.62) 48%,rgba(246,242,234,0) 100%)!important;-webkit-mask-image:linear-gradient(180deg,#000 44%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 44%,transparent 100%)!important}
+
+/* Plan A: Structured MCP track cards with real-world hit preview */
+.mcp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mcp-head h4{margin-bottom:0!important}
+.mcp-badge{font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.mcp-hit{margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(246,242,234,.78);border:1px solid rgba(21,25,41,.06)}
+.mcp-hit-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.mcp-hit-meta .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+.mcp-hit-txt{font-size:13px;font-weight:500;line-height:1.5;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -459,14 +468,28 @@ button:active,.nav-cta:active,.hero-demo-btn:active,.plat-tabs button:active,.pl
       </div>
       <div class="mcp-col">
         <div class="mcp-track">
-          <h4>校内脉络 <span style="background:var(--cobalt-soft);color:var(--cobalt)">校内破冰期主网</span></h4>
-          <p>聚合官网与半私域人机协作线索，沉淀往届学长真实去向与周边高校可利用资源。</p>
-          <div class="mcp-chips"><i>学院官网与竞赛</i><i>校园墙与私群协作</i><i>学长历史档案</i><i>社团与实验室</i><i>周边高校对比</i></div>
+          <div class="mcp-head">
+            <h4>校内脉络</h4>
+            <span class="mcp-badge" style="background:var(--cobalt-soft);color:var(--cobalt)">大一 · 大二</span>
+          </div>
+          <p>盯住本校与周边高校的真实机会，不错过关键节点。</p>
+          <div class="mcp-chips"><i>学院通知</i><i>竞赛与实验室</i><i>学长真实去向</i></div>
+          <div class="mcp-hit">
+            <div class="mcp-hit-meta"><i class="dot" style="background:var(--cobalt)"></i>计科院官网 · 2小时前</div>
+            <div class="mcp-hit-txt">暑期科研招新开放，与你 Python 项目经历匹配</div>
+          </div>
         </div>
         <div class="mcp-track">
-          <h4>全网信号 <span style="background:var(--amber-soft);color:var(--amber)">求职冲刺期主网</span></h4>
-          <p>不止主流招聘，更穷尽聚合社区直推、一手技术博客、行业动态、小众交流帖与播客课程推荐。</p>
-          <div class="mcp-chips"><i>岗位与社群直推</i><i>行业动态知识</i><i>独立博客复盘</i><i>小众社群交流帖</i><i>播客与课程推荐</i></div>
+          <div class="mcp-head">
+            <h4>全网信号</h4>
+            <span class="mcp-badge" style="background:var(--amber-soft);color:var(--amber)">大三 · 大四</span>
+          </div>
+          <p>跳过海投噪音，聚合社群直推、硬核复盘与精选播客。</p>
+          <div class="mcp-chips"><i>社群直推</i><i>行业动态</i><i>独立博客与播客</i></div>
+          <div class="mcp-hit">
+            <div class="mcp-hit-meta"><i class="dot" style="background:var(--amber)"></i>技术博客 · 今日</div>
+            <div class="mcp-hit-txt">AI Agent 实习面经拆解，直击你简历中的能力缺口</div>
+          </div>
         </div>
       </div>
     </div>
