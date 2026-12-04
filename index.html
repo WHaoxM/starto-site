@@ -183,6 +183,11 @@ html,body{overflow-x:clip}
   .wm-m{padding:8px 10px}
   .wm-m b{font-size:16px}
 }
+
+/* ===== Fix Mobile Phone Demo Squeeze (True 390x844 Proportional Scale) + Top Nav Veil ===== */
+.nav-wrap::before{content:"";position:fixed;top:0;left:0;right:0;height:86px;z-index:-1;pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(246,242,234,.85) 0%,rgba(246,242,234,.45) 55%,rgba(246,242,234,0) 100%);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
+.phone-frame{width:min(100%,390px)!important;height:calc(min(100vw - 32px, 390px) * 844 / 390)!important;max-height:none!important;position:relative;overflow:hidden}
+.phone-frame iframe{width:390px!important;height:844px!important;transform-origin:top left;transform:scale(var(--p-scale,1));border:0;display:block}
 </style>
 </head>
 <body>
@@ -4166,6 +4171,18 @@ const spy=new IntersectionObserver(es=>{
   });
 },{rootMargin:'-35% 0px -50% 0px'});
 secs.forEach(sec=>{if(sec)spy.observe(sec)});
+
+// Keep embedded 390x844 App Demo proportionally scaled with zero squeeze on any mobile width
+function syncPhoneScale(){
+  const pf=document.querySelector('.phone-frame');
+  if(!pf)return;
+  const w=pf.clientWidth;
+  const sc=Math.min(1,w/390);
+  pf.style.setProperty('--p-scale',sc.toFixed(4));
+  pf.style.height=Math.round(844*sc)+'px';
+}
+window.addEventListener('resize',syncPhoneScale);
+syncPhoneScale();
 </script>
 </body>
 </html>
