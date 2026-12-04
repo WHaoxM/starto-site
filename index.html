@@ -294,6 +294,32 @@ html,body{overflow-x:clip}
 .plat-tabs button{white-space:nowrap;flex:none;height:26px!important;padding:0 10px!important}
 @media(max-width:680px){.wm-bar i{display:none}.plat-tabs{margin-left:0!important}}
 .mob-shot-card img{width:105%!important;max-width:none!important;object-position:left top!important}
+
+/* ===== High-Craft Polish: Misty Fade (No Hard Text Clip) + Grayscale Press + Depth-of-Field ===== */
+.nav-wrap::before{
+  height:108px!important;
+  backdrop-filter:blur(22px) saturate(140%)!important;-webkit-backdrop-filter:blur(22px) saturate(140%)!important;
+  background:linear-gradient(180deg,rgba(246,242,234,.9) 0%,rgba(246,242,234,.52) 52%,rgba(246,242,234,0) 100%)!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 38%,transparent 100%)!important;
+}
+.plat-tabs{
+  padding-right:22px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
+.rev{
+  opacity:0;transform:translateY(22px) scale(.978);filter:blur(8px);
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),filter .8s ease;
+}
+.rev.in{opacity:1;transform:none;filter:none}
+button,.nav-cta,.hero-demo-btn,.plat-tabs button,.plat-go,.mob-shot-card,.mcp-track,.res-br,.st-card,.hs-card{
+  transition:filter .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1),background-color .24s ease,box-shadow .26s ease;
+}
+button:active,.nav-cta:active,.hero-demo-btn:active,.plat-tabs button:active,.plat-go:active,.mob-shot-card:active,.mcp-track:active,.res-br:active,.st-card:active,.hs-card:active{
+  filter:brightness(.92) saturate(.7);
+  transform:scale(.982);
+}
 </style>
 </head>
 <body>
