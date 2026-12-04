@@ -416,6 +416,39 @@ button:active,.nav-cta:active,.hero-demo-btn:active,.plat-tabs button:active,.pl
 }
 .hero-status-pill .hsp-txt.swap{opacity:0;filter:blur(4px)}
 @keyframes hspShimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+
+/* ===== today.ai exact expanded <-> collapsed Navbar Morph ===== */
+.nav-wrap{
+  top:10px!important;padding:0 28px!important;
+  transition:top .48s cubic-bezier(.22,1,.36,1),padding .48s cubic-bezier(.22,1,.36,1)!important;
+}
+.nav-wrap::before{
+  opacity:0;transition:opacity .42s cubic-bezier(.22,1,.36,1)!important;
+}
+.nav-wrap.scrolled{
+  top:16px!important;padding:0 16px!important;
+}
+.nav-wrap.scrolled::before{opacity:1!important}
+.nav-pill{
+  max-width:1160px!important;border-radius:34px!important;
+  background:rgba(255,255,255,0)!important;
+  backdrop-filter:blur(0px)!important;-webkit-backdrop-filter:blur(0px)!important;
+  border-color:transparent!important;box-shadow:none!important;
+  transition:max-width .52s cubic-bezier(.22,1,.36,1),background .42s ease,border-color .42s ease,box-shadow .42s ease,backdrop-filter .42s ease!important;
+}
+.nav-wrap.scrolled .nav-pill{
+  max-width:680px!important;
+  background:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(36px) saturate(1.4)!important;-webkit-backdrop-filter:blur(36px) saturate(1.4)!important;
+  border-color:rgba(21,25,41,.085)!important;
+  box-shadow:0 1px 0 #fff inset,0 14px 36px -14px rgba(21,25,41,.18)!important;
+}
+@media(max-width:780px){
+  .nav-wrap{top:8px!important;padding:0 10px!important}
+  .nav-wrap.scrolled{top:14px!important;padding:0 18px!important}
+  .nav-pill{max-width:100%!important}
+  .nav-wrap.scrolled .nav-pill{max-width:100%!important}
+}
 </style>
 </head>
 <body>
