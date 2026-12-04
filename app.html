@@ -2034,7 +2034,7 @@ body.kb-open #editSheet .ed-act{padding-bottom:10px}
   <div class="grab"></div>
   <h2 class="t" style="margin-bottom:6px">简历 v2 与 v1 的差异</h2>
   <p class="body" style="font-size:14px;margin-bottom:14px">合并前不会改动任何已有内容。</p>
-  <div class="diff"><div class="del">校园网站项目：使用 Vue 完成页面开发</div><div class="add">校园二手书平台：独立完成前端与接口联调，月活 200+（自述，未核实）</div><div class="add">新增：校级程序设计竞赛三等奖</div></div>
+  <div class="diff"><div class="del">校园网站项目：使用 Vue 完成页面开发</div><div class="add">代码仓库问答 Agent：Tree-sitter 切片 + 混合检索，50 条评测集 Top-5 召回率 62%→84%</div><div class="add">新增：计算机设计大赛（4C）省二等奖</div></div>
   <button class="btn" id="mergeBtn" style="margin-bottom:10px">合并到「经历库」</button>
   <button class="btn ghost" data-close>先不合并</button>
 </div>
@@ -2584,19 +2584,19 @@ market:[
  {id:'m1',ic:'mark',cl:'sage',src:'我的随手收藏 · 已消化',t:'你这周存的 3 篇文章，都在讲同一件事：项目描述怎么写出结果',p:'已把零散收藏归并成两条可直接套用的改写原则，原文保留在档案里。',
   tags:{h:'已归并的 3 条收藏',n:'3 篇',list:['后端简历避坑','STAR 写法拆解','面试官追问清单']},
   subs:[
-   {t:'先写问题，再写技术',p:'把“用 Vue 写了页面”改成“解决本校二手书交易信息分散，独立完成前端与接口联调”。',c:'sage'},
+   {t:'先写问题，再写技术',p:'把“做了 RAG 问答”改成“用 Tree-sitter 切片 + 混合检索，评测集 Top-5 召回率从 62% 提到 84%”。',c:'sage'},
    {t:'不编造未知数据',p:'没有真实监控数据时，写清楚实际使用场景与功能边界，比虚构高并发更稳。',c:'cobalt'}
   ],
   ev:'来源：你丢进来的 3 条链接，原文已保留在档案',a:'套到我的简历上',q:'把这周的收藏套到我的简历上'},
- {id:'m2',ic:'radar',cl:'amber',src:'岗位雷达 · 今早 08:10',t:'你盯盘的「云帆科技」新增 2 个后端实习岗位',p:'其中一个要求与你经历库中的“二手书平台”项目接近。',
+ {id:'m2',ic:'radar',cl:'amber',src:'岗位雷达 · 今早 08:10',t:'你盯盘的「AI Coding 创业团队」新增 2 个 Agent/后端实习岗位',p:'其中一个岗位要求与你经历库中的“代码仓库问答 Agent”技术栈高度重合。',
   subs:[
    {t:'岗位匹配点',p:'接口联调 · 基础 SQL · 独立负责小模块，与你的现有经历重合度较高。',c:'amber'},
    {t:'待补齐一项',p:'JD 提到 Redis 基础使用，建议投递前先过一遍错题本里的缓存笔记。',c:'cobalt'}
   ],
-  ev:'来源：公开招聘页。岗位可能随时下线，投递前请再确认',a:'对照我的经历看看',q:'对照我的经历看看云帆科技的后端实习'},
+  ev:'来源：公开招聘页。岗位可能随时下线，投递前请再确认',a:'对照我的经历看看',q:'对照我的经历看看AI Coding 团队的后端实习'},
  {id:'m3',ic:'doc',cl:'cobalt',src:'档案提示 · 版本同步',t:'简历 v2 里有一条新经历，还没并入经历库',p:'合并前会先给你看差异，不会直接覆盖。',
   subs:[
-   {t:'待确认变更',p:'新增“校级程序设计竞赛三等奖”，更新“校园二手书平台”描述。',c:'cobalt'}
+   {t:'待确认变更',p:'新增“计算机设计大赛（4C）省二等奖”，更新“代码仓库问答 Agent”评测数据。',c:'cobalt'}
   ],
   ev:'',a:'查看差异',q:null,diff:true}]
 };
@@ -2612,12 +2612,12 @@ function renderCards(){
     <div class="lc-acts"><button class="lc-go" data-let-ask="帮我把现在的课设拆成一个两周内能演示的小模块">按这个拆解 ›</button><button class="lc-mute" data-let-close="l1">先放着</button></div>`
   :`
     <div class="lc-hd"><span class="lc-src" style="margin:0">${svg('doc')}<span>简历对比 · v1 → v2</span></span><span class="lc-pill warn">缺量化结果</span></div>
-    <h4>校园二手书平台 · 描述对比</h4>
+    <h4>代码仓库问答 Agent · 描述对比</h4>
     <div class="lc-diff">
-      <div class="lc-diff-row old"><small>当前写法</small>负责校园二手书平台的前端页面和后端接口联调。</div>
+      <div class="lc-diff-row old"><small>当前写法</small>负责代码仓库问答 Agent 的检索模块与工具调用联调。</div>
       <div class="lc-diff-row nw"><small>建议补一句结果</small>独立完成 Vue 前端与 Flask 接口联调，上线首月服务 200+ 校内用户。</div>
     </div>
-    <div class="lc-acts"><button class="lc-go" data-let-ask="帮我给校园二手书平台再起草一版更克制的结果表达">再看一版写法 ›</button><button class="lc-mute" data-let-close="l1">先放着</button></div>`;
+    <div class="lc-acts"><button class="lc-go" data-let-ask="帮我给代码仓库问答 Agent 再起草一版更克制的评测表达">再看一版写法 ›</button><button class="lc-mute" data-let-close="l1">先放着</button></div>`;
 
   const card2Html=isSchool?`
     <div class="lc-hd"><span class="lc-src" style="margin:0">${svg('book')}<span>学长历史档案</span></span><span class="lc-pill blue">已核实样本</span></div>
@@ -2644,7 +2644,7 @@ function renderCards(){
 
   const p1=isSchool
     ?`今早替你把学院官网和校内社区过了一遍，大部分都是常规通知，不用分心。只有一件事值得心里有个数：<button class="let-hl ${openLetIds.has('l1')?'open':''}" data-let="l1">下月大创和课设可以合在一起做</button>，省得两边折腾。`
-    :`今早替你对照看了两版简历，整体已经很扎实了，不用焦虑。如果这周有空，只改一处就最划算：<button class="let-hl ${openLetIds.has('l1')?'open':''}" data-let="l1">「二手书平台」补一句结果表达</button>，比硬塞新项目管用得多。`;
+    :`今早替你对照看了两版简历，整体已经很扎实了，不用焦虑。如果这周有空，只改一处就最划算：<button class="let-hl ${openLetIds.has('l1')?'open':''}" data-let="l1">「代码仓库问答 Agent」补一句评测指标</button>，比硬塞新项目管用得多。`;
   const p2=isSchool
     ?`另外，我翻了往届学长的记录，发现<button class="let-hl ${openLetIds.has('l2')?'open':''}" data-let="l2">大多数人都是靠一个小工具破冰的</button>。不着急一次规划完整个大学，慢慢来就好。`
     :`全网信号那边，今早扫过的 142 条动态大多是噪音，我都帮你挡在外面了，只留了<button class="let-hl ${openLetIds.has('l2')?'open':''}" data-let="l2">2 条和技术栈贴得最近的实习线索</button>，想看时点开就行。`;
@@ -2801,10 +2801,10 @@ function chatInit(){
   <div class="msg a">
     <div class="bubble">
       <div class="txt">${S.user}，早上好。我已经把今早的${school?'学院通知与课设灵感':'岗位雷达与简历 v2 差异'}看了一遍，没有改动你档案里的任何内容。</div>
-      <div class="sug-card"><span class="ic">${svg('speak')}</span><div><b>${school?'课设转化，先做一个小模块':'简历改写，先改一句'}</b><small>${school?'先挑一个两周内能演示的课程小模块，比大项目更稳。':'“二手书平台”差一句结果表达，先试写两版。'}</small></div></div>
+      <div class="sug-card"><span class="ic">${svg('speak')}</span><div><b>${school?'课设转化，先做一个小模块':'简历改写，先改一句'}</b><small>${school?'先挑一个两周内能演示的课程小模块，比大项目更稳。':'“代码仓库问答 Agent”差一句评测对比，先试写两版。'}</small></div></div>
     </div>
     <div class="out-pills">
-      <button class="out-pill" data-chatq="${school?'帮我挑一个两周能演示的课设题目':'帮我改写二手书平台的项目结果'}">${svg('speak')}试一试</button>
+      <button class="out-pill" data-chatq="${school?'帮我挑一个两周能演示的课设题目':'帮我改写代码仓库问答 Agent 的评测结果'}">${svg('speak')}试一试</button>
       <button class="out-pill" data-open-insp>${svg('spark')}查看更多灵感</button>
     </div>
   </div>
@@ -2829,7 +2829,7 @@ function send(q){
     const mentor=/学长|真人/.test(q);
     const wantsCourse=/课|学习|教程|项目|题目/.test(q);
     el.innerHTML=`<div class="bubble">
-      <div class="txt">${S.user}，我结合你的档案看了下。<br><br>${S.stage==='school'?'这件事不急着一次做完。最划算的一步，是挑一个两周内能跑通演示的小模块，顺手把过程沉淀进经历库。':'你已有的“二手书平台”经历是亮点，但描述里缺少结果。建议把“做了什么”改成“解决了什么、有什么变化”，我可以帮你起草两版。'}</div>
+      <div class="txt">${S.user}，我结合你的档案看了下。<br><br>${S.stage==='school'?'这件事不急着一次做完。最划算的一步，是挑一个两周内能跑通演示的小模块，顺手把过程沉淀进经历库。':'你已有的“代码仓库问答 Agent”经历很对口，但描述里缺少评测对比。建议把“做了什么”改成“解决了什么、有什么变化”，我可以帮你起草两版。'}</div>
       ${wantsCourse?linkCardHtml('https://course.starto.app/backend-sprint','后端工程与课设实战 · 45 分钟速通','课程封面 · 推荐',COVER_COURSE):`<div class="sub-box c-sage" style="margin-top:12px"><b>可落地的下一步</b><span>${S.stage==='school'?'花 15 分钟列出一个最小可演示功能清单。':'只改这一句项目描述，再对照目标岗位 JD 看匹配度。'}</span></div>`}
     </div>
     <div class="out-pills">
@@ -2873,7 +2873,7 @@ $('#plusSheet').onclick=e=>{
   else if(act==='insp'){sheet('inspSheet')}
   else if(act==='resume'){sheet('diffSheet')}
   else if(act==='paste'){MEM.saved.items.unshift({t:'随手收藏：后端实习岗位 JD',p:'来源：对话随手丢入 · 待对照你的经历库。',s:'刚刚归档',tg:'s'});renderMem();toast('已收下并存入「已内化收藏」')}
-  else if(act==='mock'){ask('请针对我经历库里的「校园二手书平台」，用 10 分钟轻量追问帮我过一遍技术细节（只给事实反馈，不打分）')}
+  else if(act==='mock'){ask('请针对我经历库里的「代码仓库问答 Agent」，用 10 分钟轻量追问帮我过一遍检索与切片细节（只给事实反馈，不打分）')}
 };
 
 /* Search Screen */
@@ -2881,11 +2881,11 @@ const SEARCH_KINDS=['消息','文件','链接','图片'];
 let searchKind='';
 const SEARCH_DATA=[
   {k:'消息',t:'课设怎么写成能投实习的项目',p:'对话记录 · 把两周内可演示的核心模块单独拎出来写。',act:()=>ask('继续聊聊我怎么把课设写成实习项目')},
-  {k:'文件',t:'后端实习简历 v2.pdf',p:'简历版本 · 包含校园二手书平台与校级竞赛更新（待确认合并）。',act:()=>{go('main');openMem('res')}},
+  {k:'文件',t:'后端实习简历 v2.pdf',p:'简历版本 · 包含代码仓库问答 Agent 与 4C 省二等奖更新（待确认合并）。',act:()=>{go('main');openMem('res')}},
   {k:'链接',t:'字节跳动 · 后端研发实习 JD',p:'我的收藏 · 关注中 · 侧重 Go/Java 接口与数据库基础。',act:()=>{go('main');openMem('watch')}},
   {k:'链接',t:'学院 2026 大创与程序设计竞赛通知',p:'学院通知源 · 距离初审提交还有 9 天。',act:()=>ask('帮我拆解一下大创通知里的申报门槛')},
   {k:'图片',t:'软件工程课设答辩架构图.png',p:'经历库附件 · 已提取前后端联调职责，待补充结果。',act:()=>{go('main');openMem('exp')}},
-  {k:'消息',t:'关于「二手书平台」的追问复盘',p:'错题与面试 · 卡点集中在高并发查询的索引取舍。',act:()=>{go('main');openMem('mock')}}
+  {k:'消息',t:'关于「代码仓库问答 Agent」的追问复盘',p:'错题与面试 · 卡点集中在 BM25 与向量重排的权重取舍。',act:()=>{go('main');openMem('mock')}}
 ];
 function renderSearch(){
   $('#searchPills').innerHTML=SEARCH_KINDS.map(k=>`<button class="pill ${searchKind===k?'on':''}" data-sk="${k}">${k}</button>`).join('');
@@ -2940,7 +2940,7 @@ function renderAgent(){
       </div>
       <div class="gt">最近动态</div>
       <div class="group">
-        <div class="row2"><i data-i="check" style="color:var(--sage)"></i><div>将「校园二手书平台」讨论记入经历库<small>昨天 21:14 · 可随时编辑或回滚</small></div></div>
+        <div class="row2"><i data-i="check" style="color:var(--sage)"></i><div>将「代码仓库问答 Agent」讨论记入经历库<small>昨天 21:14 · 可随时编辑或回滚</small></div></div>
         <div class="row2"><i data-i="link" style="color:var(--cobalt)"></i><div>把 2 条后端实习 JD 归入「我的收藏」<small>11 月 28 日 · 仅保存链接与要点</small></div></div>
       </div>`;
   }else if(agentTab==='sched'){
@@ -3044,17 +3044,17 @@ $('#inspSheet').onclick=e=>{const p=e.target.closest('[data-ip]');if(p){ip=p.dat
 /* Memory */
 const MEM={
  exp:{n:'经历库',ic:'brief',cl:'cobalt',sub:'项目、比赛、实习 · 来源可追溯',items:[
-  {t:'校园二手书平台',p:'独立完成前端与接口联调，用于本校同学二手书交易。',s:'来源：简历 v1 · 你确认过',tg:''},
-  {t:'校级程序设计竞赛三等奖',p:'2025 年秋季，团队赛，负责算法题。',s:'来源：对话 · 11 月 22 日',tg:'a'}]},
+  {t:'代码仓库问答 Agent',p:'基于 Tree-sitter 切片与混合检索，实现跨文件代码定位与引用溯源。',s:'来源：简历 v1 · 你确认过',tg:''},
+  {t:'计算机设计大赛（4C）省二等奖',p:'2025 年秋季，团队赛，负责算法题。',s:'来源：对话 · 11 月 22 日',tg:'a'}]},
  res:{n:'多份简历',ic:'doc',cl:'amber',sub:'按版本保存，可对比与导出',items:[
   {t:'简历 v2 · 后端实习投递',p:'更新于 11 月 28 日',s:'来源：上传',tg:'a'},{t:'简历 v1 · 通用版',p:'更新于 10 月 03 日',s:'来源：上传',tg:''}]},
  watch:{n:'盯盘公司与岗位',ic:'radar',cl:'cobalt',sub:'你在关注的对象',items:[
-  {t:'云帆科技 · 后端实习',p:'今早新增 2 个岗位',s:'状态：关注中',st:'关注中',tg:'s'},{t:'星河网络 · 校招',p:'暂无更新',s:'状态：已投递',st:'已投递',tg:'a'}]},
+  {t:'AI Coding 团队 · 后端实习',p:'今早新增 2 个岗位',s:'状态：关注中',st:'关注中',tg:'s'},{t:'星河网络 · 校招',p:'暂无更新',s:'状态：已投递',st:'已投递',tg:'a'}]},
  saved:{n:'已内化收藏',ic:'mark',cl:'sage',sub:'你丢进来、已被消化的内容',items:[{t:'项目描述怎么写出结果',p:'三篇文章合并后的一句话：先写解决了什么，再写用了什么技术。',s:'来源：3 条收藏 · 原文保留',tg:'s'}]},
  mock:{n:'拷打错题与路线',ic:'route',cl:'amber',sub:'答不好的题，和你的补课路线',items:[{t:'进程与线程的区别',p:'上次回答缺少调度层面的例子，已列入复习。',s:'来源：轻量拷打 · 11 月 25 日',tg:''}]},
  voice:{n:'语音笔记',ic:'mic2',cl:'cobalt',sub:'说出来，我来整理',items:[{t:'晚自习后的想法',p:'想试试把课设做成真实可用的小工具。',s:'来源：语音 · 转写',tg:''}]}};
 const MKEY=Object.keys(MEM);
-let knowText=`你让我叫你小林，而你自己给助手取名「阿星」——这个名字我一直记着，像是你希望有人能沿着轨迹，把走过的路一点点看清。你现在在准备后端方向，倾向本地或新一线的互联网公司，同时还在权衡要不要考研、想先通过一段实习探探路。\n\n你的基础其实比自己想的扎实：做过一个「校园二手书平台」，独立完成了前端与接口联调，也拿过校级程序设计竞赛三等奖。比起一上来堆满简历，你更习惯先把两周内能跑通、能演示的小模块做扎实，再把「做了什么」改写成「解决了什么、有什么变化」。`;
+let knowText=`你让我叫你小林，而你自己给助手取名「阿星」——这个名字我一直记着，像是你希望有人能沿着轨迹，把走过的路一点点看清。你现在在准备后端方向，倾向本地或新一线的互联网公司，同时还在权衡要不要考研、想先通过一段实习探探路。\n\n你的基础其实比自己想的扎实：做过一个「代码仓库问答 Agent」，跑通了切片与混合检索评测，也拿过计算机设计大赛（4C）省二等奖。比起一上来堆满简历，你更习惯先把两周内能跑通、能演示的小模块做扎实，再把「做了什么」改写成「解决了什么、有什么变化」。`;
 let knowUpdated='2026-11-30 09:40', knowPrev=null, knowEditing=false, watchFilter='全部';
 
 function renderMem(){
@@ -3116,7 +3116,7 @@ const RES_VARIANTS=[
     ['课设聚焦改写','把 AI 课程答疑 Demo 补充了检索分段定位与只读预览架构细节。']
   ]},
   {id:'rv2',co:'一线大厂 · 后端开发实习',st:['ok','已投递'],sum:'相对主简历微调 1 处 · 突出接口联调与 200+ 日活',diffs:[
-    ['结果表达强化','为「校园二手书平台」补充：独立完成 Vue 与 Flask 接口联调，上线首月日活 200+。']
+    ['结果表达强化','为「代码仓库问答 Agent」补充：50 条自建评测集下 Top-5 召回率从 62% 提升至 84%。']
   ]}
 ];
 function renderResMem(){
@@ -3243,7 +3243,7 @@ function rollback(force){
   else if(t==='item'){const it=MEM[curMem].items[editIdx];if(it&&it._prev){it.p=it._prev;delete it._prev;openMem(curMem);closeSheets();toast('已回滚')}else toast('没有更早的版本')}
 }
 $('#rollbackBtn').onclick=()=>rollback();
-$('#mergeBtn').onclick=()=>{MEM.exp.items.unshift({t:'校园二手书平台（v2 更新）',p:'独立完成前端与接口联调，月活 200+（自述，未核实）。',s:'来源：简历 v2 · 刚合并',tg:'s'});CARDS.market=CARDS.market.filter(c=>c.id!=='m3');closeSheets();renderMem();renderCards();toast('已合并到经历库')};
+$('#mergeBtn').onclick=()=>{MEM.exp.items.unshift({t:'代码仓库问答 Agent（v2 更新）',p:'基于 Tree-sitter 切片与混合检索，50 条评测集 Top-5 召回率 62%→84%。',s:'来源：简历 v2 · 刚合并',tg:'s'});CARDS.market=CARDS.market.filter(c=>c.id!=='m3');closeSheets();renderMem();renderCards();toast('已合并到经历库')};
 
 /* Settings sheets & misc */
 let quotaLeft=72, resetLeft=2;
@@ -3488,7 +3488,7 @@ function openResumeFlow(src){
       {on:true,k:'目标方向',v:S.stage==='school'?'校内项目积累 / 寒暑假实习':'后端开发实习（Python / Flask）'}
     ]},
     {id:'exp',title:'这是您的项目与工作经历',dest:'经历库',ic:'brief',items:[
-      {on:true,k:'校园二手书交易平台',badge:isOnb?['new','提取经历']:['diff','与 v1 有差异'],v:'独立完成 Vue 前端与 Flask 接口联调，上线首月日活 200+。'},
+      {on:true,k:'代码仓库问答 Agent',badge:isOnb?['new','提取经历']:['diff','与 v1 有差异'],v:'基于 Tree-sitter 切片与混合检索，50 条自建评测集 Top-5 召回率从 62% 提升至 84%。'},
       {on:true,k:'AI 课程答疑小助手（课设）',badge:['new','新增经历'],v:'基于 Python 与检索增强搭建课程问答 Demo，支持 PDF 讲义定位。'}
     ]},
     {id:'skill',title:'这是您的技能与荣誉',dest:'技能与荣誉',ic:'spark',items:[
@@ -3614,7 +3614,7 @@ function renderRsStage(){
     body.innerHTML=`<div class="rs-h"><h2>准备就绪</h2><p>${S.agent}已读完你的简历</p></div>
       <div class="rs-imp">
         <div class="rs-imp-hd"><div class="rs-imp-av">${agentAvSvg()}</div><b>${S.agent}的初印象</b></div>
-        <p>${rsMode==='memory'?'我已经接过你之前攒下的默契了。后面会继续保持「先给结论、少废话、不打分」的节奏，不用再从零自我介绍一遍。':'你的工程实践底座很扎实，但两段项目都少了一句结果对比。接下来最划算的一步，是先补齐「校园二手书交易平台」的结果表达，再对照目标岗位 JD 看匹配度。'}</p>
+        <p>${rsMode==='memory'?'我已经接过你之前攒下的默契了。后面会继续保持「先给结论、少废话、不打分」的节奏，不用再从零自我介绍一遍。':'你的工程实践底座很扎实，但两段项目都少了一句结果对比。接下来最划算的一步，是先补齐「代码仓库问答 Agent」的结果表达，再对照目标岗位 JD 看匹配度。'}</p>
       </div>
       <div class="gt" style="margin:6px 4px 10px">${rsSyncToMem?'入档去向（可随时编辑与回滚）':'当前选择：仅用于本次对话参考'}</div>
       <div class="rs-dest">${destRows}</div>`;
@@ -3673,7 +3673,7 @@ $('#rsNext').onclick=()=>{
     go('main');showTab('chat');
     if(!chatBody.children.length)chatInit();
     if(rsSyncToMem){
-      addMsg(`<div class="msg a"><div class="bubble"><div class="txt">已把你确认的 ${pickedExp.length} 条经历写入档案。「校园二手书交易平台」比上一版多了结果数据，要不要先针对它练一轮 5 分钟追问？</div><div><span class="archived" data-open="exp">${svg('check')}已归档至记忆 · 经历库（可回滚）</span></div></div><div class="out-pills"><button class="out-pill" data-chatq="针对校园二手书平台来一轮 5 分钟追问">${svg('speak')}练一轮追问</button><button class="out-pill" data-chatq="帮我把课设改写成 STAR 描述">${svg('spark')}改写 STAR</button></div></div>`);
+      addMsg(`<div class="msg a"><div class="bubble"><div class="txt">已把你确认的 ${pickedExp.length} 条经历写入档案。「代码仓库问答 Agent」比上一版多了结果数据，要不要先针对它练一轮 5 分钟追问？</div><div><span class="archived" data-open="exp">${svg('check')}已归档至记忆 · 经历库（可回滚）</span></div></div><div class="out-pills"><button class="out-pill" data-chatq="针对代码仓库问答 Agent来一轮 5 分钟追问">${svg('speak')}练一轮追问</button><button class="out-pill" data-chatq="帮我把课设改写成 STAR 描述">${svg('spark')}改写 STAR</button></div></div>`);
     }else{
       ask('我刚预览了新版简历（未写入档案），先帮我看看哪一段最值得改');
     }
