@@ -196,6 +196,15 @@ html,body{overflow-x:clip}
 .demo-shield{position:absolute;inset:0;z-index:10;touch-action:pan-y;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;background:transparent;transition:opacity .25s ease}
 .demo-shield span{font-size:11.5px;color:var(--ink-2);padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(21,25,41,.06);box-shadow:0 4px 14px -6px rgba(21,25,41,.18);opacity:.9}
 .demo-shield.off{opacity:0;pointer-events:none}
+
+/* ===== Final Crisp Navbar (48px, monochrome Starto) + Non-Blocking Auto-Demo ===== */
+.nav-pill{height:48px!important;padding:0 6px 0 10px!important}
+.nav-cta{height:36px!important;padding:0 18px!important;font-size:13px!important}
+.nav-brand{font-family:var(--sans)!important;font-size:16.5px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+.hero-cta-row{margin:0 auto 22px;display:flex;justify-content:center}
+.hero-demo-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14.5px;font-weight:500;box-shadow:0 10px 24px -10px rgba(21,25,41,.35);transition:transform .2s,opacity .2s}
+.hero-demo-btn:active{transform:scale(.96)}
+.phone-frame iframe{pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -208,7 +217,7 @@ html,body{overflow-x:clip}
       <button class="nav-menu-btn" id="menuBtn" aria-label="菜单">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="#top" class="nav-brand"><i></i><span class="nb-zh">星途</span><span class="nb-dot">·</span><em class="nb-en">Starto</em></a>
+      <a href="#top" class="nav-brand">Starto</a>
     </div>
     <div class="nav-links">
       <a href="#platform">决策平台</a>
@@ -246,10 +255,8 @@ html,body{overflow-x:clip}
   :     ·  +    .     ·       *   ·    .      ∘</div>
     <h1>这是「星途」，也是 <em>Starto</em></h1>
     <p class="sub">AI 时代的职业规划个人 AI 助手。<br>从大一大二的校内破冰，再到大三大四的求职冲刺，总有人在看着你。</p>
-    <div class="demo-ctrl">
-      <button class="on" id="modeAuto">自动演示</button>
-      <button id="modeFree">亲自点击体验</button>
-      <a href="app.html" target="_blank" rel="noopener">全屏体验 ↗</a>
+    <div class="hero-cta-row">
+      <a class="hero-demo-btn" href="app.html">全屏体验 Demo ↗</a>
     </div>
     <div class="demo-stage">
       <div class="hero-side">
@@ -257,7 +264,6 @@ html,body{overflow-x:clip}
         <div class="hs-card"><b><i class="hs-dot" style="background:var(--cobalt)"></i>双轨定制 MCP</b><small>校内脉络 + 全网信号，今日已扫 142 条，只留 3 条高相关。</small></div>
       </div>
       <div class="phone-frame">
-      <div class="demo-shield" id="demoShield"><span>轻点进入交互 · 上下滑动浏览官网</span></div>
       <iframe id="demoFrame" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-theme=&quot;light&quot;&gt;
 &lt;head&gt;
@@ -4152,23 +4158,17 @@ $('#dlClose').onclick=closeAll;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 $$('.rev').forEach(el=>io.observe(el));
 
-// Auto-demo tour inside embedded prototype iframe (user can take over anytime)
+// Pure non-blocking auto-demo tour inside phone showcase
 const frame=$('#demoFrame');
-let autoTimer=null, stepIdx=0;
+let stepIdx=0;
 const tour=['today','chat','mem'];
-function stopAuto(){clearInterval(autoTimer);autoTimer=null;$('#modeAuto').classList.remove('on');$('#modeFree').classList.add('on');$('#demoShield')?.classList.add('off')}
-function startAuto(){
-  stopAuto();
-  $('#modeAuto').classList.add('on');$('#modeFree').classList.remove('on');$('#demoShield')?.classList.remove('off');
-  autoTimer=setInterval(()=>{
-    try{frame.contentWindow.postMessage({type:'demoTab',tab:tour[stepIdx%tour.length]},'*');stepIdx++;}catch(e){}
-  },3600);
-}
-$('#modeAuto').onclick=startAuto;
-$('#modeFree').onclick=stopAuto;
-$('#demoShield').onclick=stopAuto;
-window.addEventListener('message',e=>{if(e.data&&e.data.type==='demoUserInteract')stopAuto()});
-frame.addEventListener('load',()=>{setTimeout(startAuto,2600)});
+frame.addEventListener('load',()=>{
+  setTimeout(()=>{
+    setInterval(()=>{
+      try{frame.contentWindow.postMessage({type:'demoTab',tab:tour[stepIdx%tour.length]},'*');stepIdx++;}catch(e){}
+    },3600);
+  },2200);
+});
 
 // Scroll-spy active link in floating desktop navbar
 const navAs=$$('.nav-links a'), secs=['platform','signals','resume','companion'].map(id=>$('#'+id));
