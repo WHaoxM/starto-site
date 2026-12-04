@@ -152,6 +152,37 @@ footer{max-width:980px;margin:20px auto 0;padding:48px 22px 64px;border-top:1px 
 .ft-word{font-family:Georgia,serif;font-style:italic;font-size:clamp(42px,9vw,76px);letter-spacing:.04em;background:linear-gradient(120deg,var(--ink),var(--cobalt),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
 .ft-sub{font-size:14px;color:var(--ink-2);margin-bottom:24px}
 .ft-copy{font-size:12px;color:var(--ink-3)}
+
+/* ===== Desktop & Mobile Responsive Polish ===== */
+html,body{overflow-x:clip}
+.nav-wrap{top:max(14px,env(safe-area-inset-top))}
+.nav-links a{position:relative;padding:6px 2px;transition:color .2s}
+.nav-links a.on{color:var(--ink);font-weight:600}
+.nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cobalt),var(--amber))}
+.demo-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:28px;margin-top:4px}
+.hero-side{display:none;flex-direction:column;gap:16px;width:210px;text-align:left}
+@media(min-width:1020px){.hero-side{display:flex}}
+.hs-card{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.84);backdrop-filter:blur(18px);border:1px solid rgba(21,25,41,.06);box-shadow:0 1px 0 #fff inset,0 10px 26px -14px rgba(21,25,41,.12);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.hs-card b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.hs-card small{display:block;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.hs-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.demo-ctrl a{height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;color:var(--cobalt);font-weight:500;display:inline-flex;align-items:center;gap:4px}
+@media(hover:hover){
+  .hs-card:hover,.mcp-track:hover,.res-br:hover,.st-card:hover{transform:translateY(-3px)}
+  .mcp-track,.res-br,.st-card{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease}
+}
+@media(max-width:780px){
+  .sec{padding:64px 18px}
+  .manifesto{padding:52px 20px}
+  .hero{padding:98px 16px 48px}
+  .phone-frame{height:min(680px,76dvh);border-radius:36px;box-shadow:0 28px 60px -22px rgba(21,25,41,.3),0 0 0 1px rgba(21,25,41,.08),0 0 0 6px rgba(255,255,255,.55)}
+  .stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
+  .stories::-webkit-scrollbar{display:none}
+  .st-card{flex:0 0 82%;scroll-snap-align:start}
+  .wm-metrics{gap:8px}
+  .wm-m{padding:8px 10px}
+  .wm-m b{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -205,8 +236,14 @@ footer{max-width:980px;margin:20px auto 0;padding:48px 22px 64px;border-top:1px 
     <div class="demo-ctrl">
       <button class="on" id="modeAuto">自动演示</button>
       <button id="modeFree">亲自点击体验</button>
+      <a href="app.html" target="_blank" rel="noopener">全屏体验 ↗</a>
     </div>
-    <div class="phone-frame">
+    <div class="demo-stage">
+      <div class="hero-side">
+        <div class="hs-card"><b><i class="hs-dot" style="background:var(--amber)"></i>每天一封星途晨信</b><small>不催打卡、不制造焦虑，点荧光词原地展开结构化对比。</small></div>
+        <div class="hs-card"><b><i class="hs-dot" style="background:var(--cobalt)"></i>双轨定制 MCP</b><small>校内脉络 + 全网信号，今日已扫 142 条，只留 3 条高相关。</small></div>
+      </div>
+      <div class="phone-frame">
       <iframe id="demoFrame" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-theme=&quot;light&quot;&gt;
 &lt;head&gt;
@@ -3944,6 +3981,11 @@ document.addEventListener(&#x27;pointerdown&#x27;,()=&gt;{try{window.parent.post
 &lt;/html&gt;
 " title="星途 Starto 交互原型"></iframe>
     </div>
+      <div class="hero-side">
+        <div class="hs-card"><b><i class="hs-dot" style="background:var(--sage)"></i>按公司派生简历</b><small>1 份主简历底稿，针对不同岗位只看增量差异、随时回滚。</small></div>
+        <div class="hs-card"><b><i class="hs-dot" style="background:var(--ink)"></i>隐私边界透明</b><small>档案修改与学长脱敏交接，全部先由你确认再执行。</small></div>
+      </div>
+    </div>
   </section>
 
   <!-- MANIFESTO -->
@@ -4112,6 +4154,18 @@ $('#modeAuto').onclick=startAuto;
 $('#modeFree').onclick=stopAuto;
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='demoUserInteract')stopAuto()});
 frame.addEventListener('load',()=>{setTimeout(startAuto,2600)});
+
+// Scroll-spy active link in floating desktop navbar
+const navAs=$$('.nav-links a'), secs=['platform','signals','resume','companion'].map(id=>$('#'+id));
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      navAs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-35% 0px -50% 0px'});
+secs.forEach(sec=>{if(sec)spy.observe(sec)});
 </script>
 </body>
 </html>
