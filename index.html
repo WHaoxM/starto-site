@@ -188,6 +188,14 @@ html,body{overflow-x:clip}
 .nav-wrap::before{content:"";position:fixed;top:0;left:0;right:0;height:86px;z-index:-1;pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(246,242,234,.85) 0%,rgba(246,242,234,.45) 55%,rgba(246,242,234,0) 100%);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
 .phone-frame{width:min(100%,390px)!important;height:calc(min(100vw - 32px, 390px) * 844 / 390)!important;max-height:none!important;position:relative;overflow:hidden}
 .phone-frame iframe{width:390px!important;height:844px!important;transform-origin:top left;transform:scale(var(--p-scale,1));border:0;display:block}
+
+/* ===== Editorial Navbar Brand (星途 · Starto) + Scroll-Safe Demo Shield ===== */
+.nav-brand .nb-zh{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.nav-brand .nb-dot{color:var(--ink-3);font-size:13px;margin:0 -2px}
+.nav-brand .nb-en{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14.5px;font-weight:400;color:var(--cobalt);letter-spacing:.03em}
+.demo-shield{position:absolute;inset:0;z-index:10;touch-action:pan-y;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;background:transparent;transition:opacity .25s ease}
+.demo-shield span{font-size:11.5px;color:var(--ink-2);padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(21,25,41,.06);box-shadow:0 4px 14px -6px rgba(21,25,41,.18);opacity:.9}
+.demo-shield.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -200,7 +208,7 @@ html,body{overflow-x:clip}
       <button class="nav-menu-btn" id="menuBtn" aria-label="菜单">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="#top" class="nav-brand"><i></i>startoai.top</a>
+      <a href="#top" class="nav-brand"><i></i><span class="nb-zh">星途</span><span class="nb-dot">·</span><em class="nb-en">Starto</em></a>
     </div>
     <div class="nav-links">
       <a href="#platform">决策平台</a>
@@ -249,6 +257,7 @@ html,body{overflow-x:clip}
         <div class="hs-card"><b><i class="hs-dot" style="background:var(--cobalt)"></i>双轨定制 MCP</b><small>校内脉络 + 全网信号，今日已扫 142 条，只留 3 条高相关。</small></div>
       </div>
       <div class="phone-frame">
+      <div class="demo-shield" id="demoShield"><span>轻点进入交互 · 上下滑动浏览官网</span></div>
       <iframe id="demoFrame" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-theme=&quot;light&quot;&gt;
 &lt;head&gt;
@@ -4147,16 +4156,17 @@ $$('.rev').forEach(el=>io.observe(el));
 const frame=$('#demoFrame');
 let autoTimer=null, stepIdx=0;
 const tour=['today','chat','mem'];
-function stopAuto(){clearInterval(autoTimer);autoTimer=null;$('#modeAuto').classList.remove('on');$('#modeFree').classList.add('on')}
+function stopAuto(){clearInterval(autoTimer);autoTimer=null;$('#modeAuto').classList.remove('on');$('#modeFree').classList.add('on');$('#demoShield')?.classList.add('off')}
 function startAuto(){
   stopAuto();
-  $('#modeAuto').classList.add('on');$('#modeFree').classList.remove('on');
+  $('#modeAuto').classList.add('on');$('#modeFree').classList.remove('on');$('#demoShield')?.classList.remove('off');
   autoTimer=setInterval(()=>{
     try{frame.contentWindow.postMessage({type:'demoTab',tab:tour[stepIdx%tour.length]},'*');stepIdx++;}catch(e){}
   },3600);
 }
 $('#modeAuto').onclick=startAuto;
 $('#modeFree').onclick=stopAuto;
+$('#demoShield').onclick=stopAuto;
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='demoUserInteract')stopAuto()});
 frame.addEventListener('load',()=>{setTimeout(startAuto,2600)});
 
